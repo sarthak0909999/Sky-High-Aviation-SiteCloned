@@ -1,0 +1,61 @@
+/* Personal pages — About + Insights. Matches the site's navy/white style. */
+:root{--navy:#05275b;--blue:#2f6fb0;--cloud:#fcfdfe;--mist:#eef4fa;--ink:#33506f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-unica,Arial,sans-serif);color:var(--navy);background:var(--cloud);-webkit-font-smoothing:antialiased;line-height:1.6}
+.font-ui{font-family:var(--font-unica,Arial,sans-serif)}
+.serif{font-family:var(--font-quaria,Georgia,serif)}
+h1,h2,h3{font-family:var(--font-quaria,Georgia,serif);font-weight:400;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--blue)}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:600;margin:0 0 20px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 6vw}
+.noise{position:fixed;inset:0;pointer-events:none;opacity:.035;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* top gradient band shared */
+.hero{position:relative;padding:190px 0 110px;background:linear-gradient(160deg,#dce9f4 0%,#eef5fb 42%,#fcfdfe 100%);overflow:hidden}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:80px;background:linear-gradient(to top,var(--cloud),transparent)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:7vw;align-items:center;position:relative;z-index:1}
+h1{font-size:clamp(44px,6vw,88px)}
+.hero .lead{font-size:clamp(16px,1.4vw,20px);color:var(--ink);max-width:50ch;margin:30px 0 0}
+.portrait{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;box-shadow:0 40px 90px rgba(5,39,91,.22);position:relative}
+.portrait-wrap{position:relative}
+.portrait-wrap:before{content:"";position:absolute;inset:-18px -18px 18px 18px;border:1px solid rgba(47,111,176,.25);border-radius:12px;z-index:-1}
+
+/* section blocks */
+.section{padding:100px 0;position:relative;z-index:1}
+.section.alt{background:var(--mist)}
+.section h2{font-size:clamp(30px,3.2vw,50px);margin-bottom:28px}
+.prose{max-width:62ch;font-size:clamp(15px,1.15vw,18px);color:var(--ink);line-height:1.7}
+.prose p{margin:0 0 20px}
+.prose p:last-child{margin:0}
+
+/* two-column text + image */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}
+.split img{width:100%;border-radius:10px;box-shadow:0 24px 60px rgba(5,39,91,.14)}
+
+/* grid of numbered items */
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(5,39,91,.1);border-radius:10px;overflow:hidden}
+.item{background:var(--cloud);padding:40px}
+.item .num{font-family:var(--font-quaria,Georgia,serif);font-style:italic;color:var(--blue);font-size:22px;margin-bottom:14px}
+.item h3{font-size:24px;margin-bottom:12px}
+.item p{color:var(--ink);font-size:16px;margin:0}
+
+/* tech stack pills */
+.stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pill{border:1px solid rgba(5,39,91,.18);border-radius:999px;padding:8px 18px;font-size:14px;color:var(--navy);background:rgba(255,255,255,.6)}
+.pill b{color:var(--blue);font-weight:600}
+
+/* contact card */
+.cta{background:var(--navy);color:#fcfdfe;border-radius:14px;padding:60px;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.cta h2{color:#fcfdfe;font-size:clamp(30px,3vw,46px)}
+.cta h2 em{color:#bcd8f2}
+.cta p{color:#cfe0f0;margin:0;font-size:17px}
+.cta a{color:#fcfdfe;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+.cta .kv{margin-top:16px;font-size:16px}
+.cta .kv b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9fc4e8;margin-bottom:4px}
+.sig{font-family:var(--font-quaria,Georgia,serif);font-style:italic;font-size:28px;color:#fcfdfe;margin-top:30px}
+
+footer{padding:36px 6vw;text-align:center;color:#6b8299;font-size:13px;position:relative;z-index:1}
+
+@media(max-width:860px){.hero-grid,.split,.items,.cta{grid-template-columns:1fr}.hero{padding:130px 0 80px}.cta{padding:36px}.item{padding:28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

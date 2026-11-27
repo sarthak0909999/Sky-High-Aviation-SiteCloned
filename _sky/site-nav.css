@@ -1,0 +1,15 @@
+/* Shared site header — appears on every page */
+.sh-header{position:sticky;top:0;z-index:1000;height:74px;display:flex;align-items:center;background:rgba(252,253,254,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(5,39,91,.08)}
+.sh-header .wrap{display:flex;align-items:center;justify-content:space-between;width:100%}
+.sh-logo{margin:0;font-family:var(--font-quaria,Georgia,serif);font-size:26px;font-weight:400;color:var(--navy);text-decoration:none;letter-spacing:-.04em}
+.sh-logo:hover{color:var(--blue)}
+.sh-nav{display:flex;align-items:center;gap:34px}
+.sh-nav a{font-size:14px;font-weight:500;color:var(--navy);text-decoration:none;position:relative;padding:6px 0;transition:color .25s}
+.sh-nav a:hover{color:var(--blue)}
+.sh-nav a:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--blue);transition:right .3s ease}
+.sh-nav a:hover:after{right:0}
+.sh-nav a.active{color:var(--blue)}
+.sh-nav a.active:after{right:0}
+.sh-cta{padding:10px 22px;border:1px solid var(--navy);border-radius:999px;font-size:13px;font-weight:600;color:var(--navy);text-decoration:none;transition:background .25s,color .25s}
+.sh-cta:hover{background:var(--navy);color:#fcfdfe}
+@media(max-width:760px){.sh-nav{gap:14px}.sh-nav a{font-size:12px}.sh-cta{display:none}.sh-header{height:60px}}

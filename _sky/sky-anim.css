@@ -1,0 +1,24 @@
+/* Sky High animation layer — cloud drift, scrub parallax, reveals, window reveal */
+:root{ --sh-ease: cubic-bezier(.22,.8,.28,1); }
+html{ scroll-behavior:smooth; }
+#hero-clouds .cloud img{
+  animation: sh-drift var(--sh-dur,20s) ease-in-out infinite alternate;
+  animation-delay: var(--sh-delay,0s); will-change:transform;
+}
+#hero-clouds .cloud:nth-child(1),#hero-clouds .cloud:nth-child(7){--sh-dur:24s;--sh-delay:-2s}
+#hero-clouds .cloud:nth-child(2),#hero-clouds .cloud:nth-child(8){--sh-dur:26s;--sh-delay:-7s}
+#hero-clouds .cloud:nth-child(3),#hero-clouds .cloud:nth-child(9){--sh-dur:19s;--sh-delay:-4s}
+#hero-clouds .cloud:nth-child(4),#hero-clouds .cloud:nth-child(10){--sh-dur:22s;--sh-delay:-11s}
+#hero-clouds .cloud:nth-child(5),#hero-clouds .cloud:nth-child(11){--sh-dur:17s;--sh-delay:-6s}
+#hero-clouds .cloud:nth-child(6),#hero-clouds .cloud:nth-child(12){--sh-dur:21s;--sh-delay:-9s}
+@keyframes sh-drift{ from{transform:translate3d(-2.5%,0,0) scale(1.02)} to{transform:translate3d(2.5%,-1.8%,0) scale(1.06)} }
+.cloud,[data-sh-scrub]{ will-change:transform; }
+[data-sh-reveal]{opacity:0;transform:translateY(38px);transition:opacity .85s var(--sh-ease),transform .85s var(--sh-ease)}
+[data-sh-reveal].sh-seen{opacity:1;transform:none}
+[data-sh-stagger] > *{opacity:0;transform:translateY(26px);transition:opacity .6s var(--sh-ease),transform .6s var(--sh-ease)}
+[data-sh-stagger].sh-seen > *{opacity:1;transform:none}
+.sh-enter > *{animation:sh-rise .9s var(--sh-ease) both}
+@keyframes sh-rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+#trigger-plain-window .display-1{will-change:transform}
+#sh-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:2147483000;background:linear-gradient(90deg,#214c6f,#74a0b9);pointer-events:none;transition:width .18s linear,opacity .4s ease}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#hero-clouds .cloud img{animation:none}[data-sh-reveal],[data-sh-stagger] > *{opacity:1;transform:none;transition:none}.sh-enter > *{animation:none}#sh-progress{display:none}}
